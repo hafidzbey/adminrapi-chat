@@ -1,17 +1,16 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="AdminRapi Chat logo" width="640">
+  <img src="assets/logo.svg" alt="ChatTertata logo" width="640">
 </p>
 
-<h1 align="center">AdminRapi Chat</h1>
+<h1 align="center">ChatTertata</h1>
 <p align="center"><strong>Chat pembeli ramai, balasan tetap rapi.</strong></p>
 <p align="center">
   <img alt="Status" src="https://img.shields.io/badge/status-prototype%20wave%202-6D28D9">
-  <img alt="Founder" src="https://img.shields.io/badge/founder-Abdulloh%20Hafidz-111827">
 </p>
 
 ## Status
 
-**Prototipe dalam pengembangan — Wave 2.** Generator draft balasan berbasis katalog/FAQ sedang dibangun dan di-QA. AI chat asli dan integrasi WhatsApp resmi belum terhubung; belum ada user atau penjualan. **Catatan brand: nama AdminRapi adalah working title yang sedang ditinjau ulang karena potensi clash brand** (cek brand 22 Des 2026 menemukan akun aktif dengan nama beririsan di kategori terkait) — nama final belum diputuskan dan tidak diklaim sebagai brand final.
+**Prototipe dalam pengembangan — Wave 2.** Generator draft balasan berbasis katalog/FAQ sedang dibangun dan di-QA. AI chat asli dan integrasi WhatsApp resmi belum terhubung; belum ada user atau penjualan. **Catatan brand: nama ChatTertata dipilih 22 Des 2026 menggantikan working title sebelumnya yang berpotensi clash.** Cek awal web/RDAP tidak menemukan brand persis dan domain .com/.id/.dev memberi sinyal belum terdaftar — ini cek awal, bukan jaminan trademark (DJKI/WIPO belum dicek).
 
 Kode prototipe ada di `index.html` — satu file mandiri, buka langsung di browser, tanpa backend dan tanpa API key.
 
@@ -67,7 +66,7 @@ Prinsip: rahasia hanya lewat environment variables (lihat `.env.example`, tanpa 
 
 | Elemen | Detail |
 |---|---|
-| Nama | AdminRapi Chat (working title — menunggu cek brand/trademark final sebelum peluncuran komersial) |
+| Nama | ChatTertata (working title — menunggu cek brand/trademark final sebelum peluncuran komersial) |
 | Tagline | Chat pembeli ramai, balasan tetap rapi. |
 | Logo | `assets/logo.svg` — mark geometris original + wordmark, terbaca di ukuran kecil |
 | Warna utama | `#6D28D9` |
@@ -76,10 +75,7 @@ Prinsip: rahasia hanya lewat environment variables (lihat `.env.example`, tanpa 
 | Tipografi | Headline: Plus Jakarta Sans tebal. Body: Inter. Contoh chat memakai bubble dengan teks besar dan jelas. |
 | Voice/tone | Bahasa Indonesia ramah seller, cepat dan to the point. Membantu admin, bukan menggantikan manusia. |
 
-## Founder
-
-Dibangun oleh **Abdulloh Hafidz** (Hafidz Dev) — full-stack developer & SEO dari Indonesia.
-Portfolio: [abdullohhafidz.web.id](https://abdullohhafidz.web.id)
+## Prinsip
 
 Produk ini bagian dari portofolio 10 produk yang dibangun bertahap dengan prinsip:
 produk benar-benar dipakai user nyata dulu, baru fitur dan credit menyusul.
