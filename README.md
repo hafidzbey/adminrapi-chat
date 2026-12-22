@@ -11,7 +11,7 @@
 
 ## Status
 
-**Prototipe dalam pengembangan — Wave 2.** Generator draft balasan berbasis katalog/FAQ sedang dibangun dan di-QA. AI chat asli dan integrasi WhatsApp resmi belum terhubung; belum ada user atau penjualan.
+**Prototipe dalam pengembangan — Wave 2.** Generator draft balasan berbasis katalog/FAQ sedang dibangun dan di-QA. AI chat asli dan integrasi WhatsApp resmi belum terhubung; belum ada user atau penjualan. **Catatan brand: nama AdminRapi adalah working title yang sedang ditinjau ulang karena potensi clash brand** (cek brand 22 Des 2026 menemukan akun aktif dengan nama beririsan di kategori terkait) — nama final belum diputuskan dan tidak diklaim sebagai brand final.
 
 Kode prototipe ada di `index.html` — satu file mandiri, buka langsung di browser, tanpa backend dan tanpa API key.
 
