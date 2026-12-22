@@ -1,4 +1,4 @@
--- 0001_init.sql — skema awal AdminRapi Chat (integrasi Supabase + Better Auth).
+-- 0001_init.sql — skema awal ChatTertata (integrasi Supabase + Better Auth).
 --
 -- Status: KODE INTEGRASI SIAP, BELUM LIVE. Tidak ada project Supabase yang
 -- terhubung ke repo ini. Jalankan hanya setelah membuat project dan
