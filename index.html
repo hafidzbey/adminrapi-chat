@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdminRapi Chat — Prototipe Draft Balasan Seller</title>
+<meta name="description" content="Prototipe offline: katalog + FAQ toko jadi draft balasan chat siap edit dan copy.">
+<style>
+:root{
+  --bg:#fff8f0; --paper:#fffdf9; --ink:#2d1b4e; --muted:#6f6486; --line:#f0e2d3;
+  --orange:#f97316; --orange2:#fb923c; --purple:#6d28d9; --purple2:#8b5cf6;
+  --plum:#341a5c; --cream:#ffedd5; --lav:#ede9fe; --ok:#15803d; --bad:#b91c1c;
+  --shadow:0 18px 45px rgba(80,40,10,.13); --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:
+  radial-gradient(700px 380px at 95% -5%,rgba(251,146,60,.28),transparent 60%),
+  radial-gradient(700px 420px at -10% 10%,rgba(139,92,246,.20),transparent 60%),var(--bg);
+  color:var(--ink);line-height:1.55}
+a{color:var(--purple)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+.topbar{display:flex;align-items:center;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:15px 15px 15px 5px;background:linear-gradient(135deg,var(--orange),var(--purple));
+  color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 10px 22px rgba(109,40,217,.28)}
+.brand b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.15}
+.brand span{font-size:12.5px;color:var(--muted)}
+.badge{margin-left:auto;background:#fff;border:1.5px solid var(--line);color:#9a3412;font-weight:700;
+  font-size:12.5px;padding:7px 12px;border-radius:999px}
+.hero{padding:30px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.eyebrow{color:#c2410c;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.035em;margin:10px 0 14px}
+h1 .hl{background:linear-gradient(90deg,var(--orange),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17.5px;color:#4c3f68;margin:0 0 18px;max-width:620px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:650}
+.chatmock{background:var(--paper);border:1.5px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.chatmock .head{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange2),var(--purple2));color:#fff;display:grid;place-items:center;font-weight:800}
+.chatmock .head b{display:block;line-height:1.2}.chatmock .head span{font-size:12.5px;color:var(--ok);font-weight:650}
+.bubble{max-width:88%;padding:11px 14px;border-radius:17px;font-size:14.5px;margin:0 0 10px;overflow-wrap:anywhere}
+.bubble.in{background:var(--lav);border-bottom-left-radius:5px}
+.bubble.out{background:linear-gradient(135deg,#fff7ed,var(--cream));border:1.5px solid #fed7aa;margin-left:auto;border-bottom-right-radius:5px}
+.bubble small{display:block;color:var(--muted);margin-top:5px;font-size:11.5px}
+.honest{margin:22px 0 26px;background:var(--plum);color:#f5f0ff;border-radius:18px;padding:16px 20px;font-size:14.5px;
+  display:flex;gap:12px;align-items:flex-start}
+.honest b{color:#fdba74}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.stepnum{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;
+  background:linear-gradient(135deg,var(--orange),var(--purple))}
+.card h2{font-size:22px;letter-spacing:-.02em;margin:0}
+.card .sub{color:var(--muted);font-size:14.5px;margin:4px 0 18px}
+label{display:block;font-size:13px;font-weight:750;margin:14px 0 6px}
+input,select,textarea{width:100%;border:1.5px solid #e7dccb;background:#fff;border-radius:13px;padding:11px 13px;
+  font:inherit;font-size:15px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+textarea{resize:vertical}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fields .full{grid-column:1/-1}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:14px;padding:13px 18px;
+  transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(90deg,var(--orange),var(--purple));color:#fff;box-shadow:0 12px 24px rgba(217,70,60,.25);width:100%;font-size:16px}
+.btn-example{background:var(--lav);color:var(--purple);width:100%;border:1.5px dashed var(--purple2)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-copy{background:var(--plum);color:#fff;flex:1}
+.btn-copy.done{background:var(--ok)}
+.cathead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.cathead h3{margin:0;font-size:16px}
+.addbtn{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa;border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;font:inherit;font-size:13px}
+.catlabels,.catrow{display:grid;grid-template-columns:1.55fr .85fr .55fr .85fr 34px;gap:8px;align-items:center}
+.catlabels{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.catrow{margin-bottom:9px}
+.catrow input,.catrow select{padding:10px;font-size:14px;border-radius:11px;min-width:0}
+.del{width:34px;height:40px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--bad);font-size:17px;cursor:pointer}
+.note{font-size:13px;color:var(--muted);background:#fff7ed;border:1.5px solid #ffedd5;border-radius:13px;padding:11px 13px;margin-top:14px}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:6px}
+.ex{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:11px 13px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+.ex:hover{border-color:var(--orange2)}
+.ex b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#c2410c;margin-bottom:3px}
+.ex.wide{grid-column:1/-1}
+.tones{display:flex;gap:8px;margin:6px 0 16px}
+.tone{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 6px;font:inherit;font-weight:750;cursor:pointer;font-size:14px;color:var(--muted)}
+.tone[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.draftbox{margin-top:22px;border-top:1.5px dashed var(--line);padding-top:18px}
+.draftbox h3{margin:0 0 4px;font-size:16px}
+#draft{background:linear-gradient(180deg,#fffdf9,#fff7ed);border:1.5px solid #fed7aa;border-radius:18px 18px 18px 6px;
+  min-height:190px;font-size:15.5px;line-height:1.65}
+.sources{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.src{font-size:12.5px;font-weight:700;background:var(--lav);color:var(--purple);border-radius:999px;padding:5px 11px}
+.src.warn{background:#fee2e2;color:var(--bad)}
+.actions{display:flex;gap:10px;margin-top:12px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+#status{font-weight:700;color:var(--ok)}
+#status.err{color:var(--bad)}
+.changed{display:none;margin-top:12px;background:#fef3c7;border:1.5px solid #fcd34d;color:#92400e;
+  border-radius:13px;padding:11px 13px;font-size:13.5px;font-weight:650}
+.changed.show{display:block}
+footer{margin-top:34px;color:var(--muted);font-size:13.5px;text-align:center}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:20px}
+  .chatmock{transform:none;max-width:520px}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .wrap{padding:0 13px 44px}
+  .card{padding:19px 16px}
+  .fields{grid-template-columns:1fr}
+  .examples{grid-template-columns:1fr}
+  .catlabels{display:none}
+  .catrow{grid-template-columns:1fr 62px 1.15fr 34px;grid-template-areas:"name name name del" "price stock status status";
+    background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:11px}
+  .catrow .p-name{grid-area:name}.catrow .p-price{grid-area:price}.catrow .p-stock{grid-area:stock}
+  .catrow .p-status{grid-area:status}.catrow .del{grid-area:del}
+  .actions{flex-direction:column}
+  .badge{margin-left:0}
+  h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">AR</div>
+    <div class="brand"><b>AdminRapi Chat</b><span>Draft balasan untuk seller UMKM</span></div>
+    <span class="badge">Prototipe offline · working title</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Untuk seller yang chat-nya ramai</div>
+      <h1>Balas chat pembeli cepat, <span class="hl">tanpa ngarang harga.</span></h1>
+      <p>Isi katalog dan info toko sekali. Tempel pertanyaan pembeli, lalu dapat draft balasan rapi yang memakai harga, stok, ongkir, dan jam bukamu sendiri — tinggal edit, copy, dan kirim manual.</p>
+      <div class="chips">
+        <span class="chip">Harga dari katalogmu</span>
+        <span class="chip">Siap edit &amp; copy</span>
+        <span class="chip">Tidak kirim otomatis</span>
+      </div>
+    </div>
+    <div class="chatmock" aria-label="Contoh tampilan chat">
+      <div class="head"><div class="avatar">D</div><div><b>Dapur Laras</b><span>● contoh toko fiktif untuk demo</span></div></div>
+      <p class="bubble in">Kak, sambal bawang harganya berapa?<small>Pertanyaan pembeli</small></p>
+      <p class="bubble out">Halo Kak, terima kasih sudah chat Dapur Laras 🙏 Sambal Bawang 200 gram harganya Rp35.000 dan stoknya ready. Mau saya bantu siapkan berapa pcs?<small>Draft dari katalog — cek dulu sebelum kirim</small></p>
+    </div>
+  </section>
+
+  <div class="honest" role="note">
+    <span aria-hidden="true">⚠️</span>
+    <div><b>Label jujur demo:</b> draft ini dibuat dari template + data toko yang kamu isi di browser ini. AI chat asli <b>belum terhubung</b>, tidak ada pesan yang terkirim otomatis, dan data tidak disimpan ke server. Nama <b>AdminRapi Chat</b> masih working title.</div>
+  </div>
+
+  <main class="grid">
+    <!-- 1 DATA TOKO -->
+    <section class="card" aria-labelledby="h-toko">
+      <div class="step"><span class="stepnum">1</span><h2 id="h-toko">Data toko &amp; katalog</h2></div>
+      <p class="sub">Sumber kebenaran draft. Kalau tidak ada di sini, draft tidak akan mengarangnya.</p>
+      <button class="btn btn-example" id="btnExampleStore" type="button">✨ Isi contoh toko fiktif: Dapur Laras</button>
+
+      <div class="fields">
+        <div class="full"><label for="storeName">Nama toko</label>
+          <input id="storeName" placeholder="mis. Dapur Laras" autocomplete="off"></div>
+        <div class="full"><label for="storeHours">Jam operasional</label>
+          <textarea id="storeHours" rows="2" placeholder="mis. Senin–Sabtu 08.00–20.00 WIB"></textarea></div>
+        <div class="full"><label for="storeShipping">Info ongkir &amp; pengiriman</label>
+          <textarea id="storeShipping" rows="4" placeholder="mis. Dalam kota Rp10.000, order sebelum 15.00 dikirim hari yang sama"></textarea></div>
+        <div class="full"><label for="storePayment">Metode pembayaran</label>
+          <textarea id="storePayment" rows="2" placeholder="mis. Transfer BCA/BRI, QRIS, e-wallet"></textarea></div>
+      </div>
+
+      <div class="cathead"><h3>Katalog produk</h3>
+        <button class="addbtn" id="btnAdd" type="button">+ Tambah produk</button></div>
+      <div class="catlabels" aria-hidden="true"><span>Nama produk</span><span>Harga (Rp)</span><span>Stok</span><span>Status</span><span></span></div>
+      <div id="catalog"></div>
+      <div class="note">💡 Coba ubah harga atau stok di katalog, lalu buat draft lagi — jawabannya ikut berubah. Data hanya hidup di halaman ini; refresh akan mengosongkannya.</div>
+    </section>
+
+    <!-- 2 CHAT -->
+    <section class="card" aria-labelledby="h-chat">
+      <div class="step"><span class="stepnum">2</span><h2 id="h-chat">Pertanyaan pembeli</h2></div>
+      <p class="sub">Klik contoh, atau tempel chat pembeli apa adanya.</p>
+      <div class="examples" id="examples"></div>
+
+      <label for="question">Chat dari pembeli</label>
+      <textarea id="question" rows="3" placeholder="mis. Kak, sambal bawang harganya berapa ya?"></textarea>
+
+      <label>Gaya balasan</label>
+      <div class="tones" role="group" aria-label="Gaya balasan">
+        <button class="tone" type="button" data-tone="ramah" aria-pressed="true">😊 Ramah</button>
+        <button class="tone" type="button" data-tone="singkat" aria-pressed="false">⚡ Singkat</button>
+        <button class="tone" type="button" data-tone="formal" aria-pressed="false">🤝 Formal</button>
+      </div>
+      <button class="btn btn-primary" id="btnGenerate" type="button">Buat draft balasan →</button>
+      <div class="changed" id="changedNote">Data toko/katalog berubah sejak draft terakhir. Klik “Buat draft balasan” lagi supaya draft memakai data terbaru.</div>
+
+      <div class="draftbox">
+        <h3>3 · Draft balasan <span style="color:var(--muted);font-weight:600;font-size:13px">(boleh diedit)</span></h3>
+        <div class="sources" id="sources"><span class="src">Sumber data akan tampil di sini</span></div>
+        <textarea id="draft" placeholder="Draft balasan akan muncul di sini. Baca dan edit dulu sebelum kamu copy dan kirim manual ke pembeli."></textarea>
+        <div class="meta"><span id="charCount">0 karakter</span><span id="status" role="status"></span></div>
+        <div class="actions">
+          <button class="btn btn-copy" id="btnCopy" type="button">📋 Copy draft</button>
+          <button class="btn btn-ghost" id="btnRegen" type="button">↻ Buat ulang</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>AdminRapi Chat — working title, prototipe offline Wave 2. Belum live, belum terhubung WhatsApp/AI, tidak mengirim pesan apa pun.</footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const rp = n => "Rp" + Math.round(Number(n)||0).toLocaleString("id-ID");
+let tone = "ramah";
+let draftMade = false;
+
+const EXAMPLE_STORE = {
+  name:"Dapur Laras",
+  hours:"Senin–Sabtu 08.00–20.00 WIB, Minggu 09.00–15.00 WIB",
+  shipping:"Dalam kota Yogyakarta ongkir Rp10.000. Order masuk sebelum 15.00 WIB dikirim hari yang sama; luar kota via ekspedisi reguler, ongkir dihitung dari alamat tujuan.",
+  payment:"Transfer BCA/BRI, QRIS, dan e-wallet (detail nomor dikirim admin saat checkout)",
+  products:[
+    {name:"Sambal Bawang 200 gram", price:35000, stock:24, status:"Ready"},
+    {name:"Sambal Ijo 200 gram", price:32000, stock:0, status:"Habis"},
+    {name:"Rendang Sapi Frozen 250 gram", price:89000, stock:8, status:"Ready"},
+    {name:"Ayam Ungkep Frozen 500 gram", price:55000, stock:12, status:"Ready"},
+    {name:"Keripik Singkong Balado 180 gram", price:22000, stock:40, status:"Ready"}
+  ]
+};
+const EXAMPLE_QUESTIONS = [
+  {tag:"Tanya harga", q:"Kak, sambal bawang harganya berapa ya?"},
+  {tag:"Tanya stok", q:"Halo kak, sambal ijo masih ada stok nggak?"},
+  {tag:"Tanya ongkir", q:"Kalau kirim ke Sleman ongkirnya berapa? Bisa dikirim hari ini?"},
+  {tag:"Jam buka & cara order", q:"Toko buka sampai jam berapa kak? Cara ordernya gimana?"},
+  {tag:"Produk tidak ada di katalog", q:"Kak, ada madu hutan nggak di toko ini?", wide:true}
+];
+
+/* ---------- katalog ---------- */
+function addRow(p){
+  p = p || {name:"",price:"",stock:"",status:"Ready"};
+  const row = document.createElement("div"); row.className = "catrow";
+  row.innerHTML =
+    '<input class="p-name" placeholder="Nama produk" aria-label="Nama produk">' +
+    '<input class="p-price" type="number" min="0" inputmode="numeric" placeholder="35000" aria-label="Harga rupiah">' +
+    '<input class="p-stock" type="number" min="0" inputmode="numeric" placeholder="0" aria-label="Stok">' +
+    '<select class="p-status" aria-label="Status"><option>Ready</option><option>Preorder</option><option>Habis</option></select>' +
+    '<button class="del" type="button" aria-label="Hapus produk">×</button>';
+  row.querySelector(".p-name").value = p.name;
+  row.querySelector(".p-price").value = p.price;
+  row.querySelector(".p-stock").value = p.stock;
+  row.querySelector(".p-status").value = p.status;
+  row.querySelector(".del").addEventListener("click", () => { row.remove(); markChanged(); });
+  $("catalog").appendChild(row);
+}
+function getStore(){
+  const products = [...document.querySelectorAll(".catrow")].map(r => ({
+    name: r.querySelector(".p-name").value.trim(),
+    price: Number(r.querySelector(".p-price").value) || 0,
+    stock: Number(r.querySelector(".p-stock").value) || 0,
+    status: r.querySelector(".p-status").value
+  })).filter(p => p.name);
+  return {
+    name: $("storeName").value.trim() || "toko kami",
+    hours: $("storeHours").value.trim(),
+    shipping: $("storeShipping").value.trim(),
+    payment: $("storePayment").value.trim(),
+    products
+  };
+}
+function fillExampleStore(){
+  $("storeName").value = EXAMPLE_STORE.name;
+  $("storeHours").value = EXAMPLE_STORE.hours;
+  $("storeShipping").value = EXAMPLE_STORE.shipping;
+  $("storePayment").value = EXAMPLE_STORE.payment;
+  $("catalog").innerHTML = "";
+  EXAMPLE_STORE.products.forEach(addRow);
+  markChanged();
+  setStatus("Contoh toko fiktif terisi. Sekarang klik contoh pertanyaan →");
+}
+
+/* ---------- pencocokan produk: hanya dari katalog ---------- */
+const STOP = new Set(["gram","gr","kg","ml","liter","pcs","pack","box","frozen"]);
+function tokens(s){ return s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w => w.length>2 && !STOP.has(w) && !/^\d+$/.test(w)); }
+function matchProduct(q, products){
+  const qt = new Set(tokens(q));
+  let best = null, bestScore = 0;
+  for (const p of products){
+    const pt = tokens(p.name);
+    const hit = pt.filter(w => qt.has(w)).length;
+    const score = hit; // kata khas produk yang disebut pembeli
+    if (score > bestScore){ bestScore = score; best = p; }
+  }
+  return bestScore >= 1 ? best : null;
+}
+const isReady = p => p.status !== "Habis" && p.stock > 0;
+function stockLine(p){
+  if (p.status === "Preorder") return "saat ini statusnya preorder";
+  if (!isReady(p)) return "stoknya sedang habis";
+  return "stoknya ready (" + p.stock + " pcs)";
+}
+function alternatives(store, exclude){
+  return store.products.filter(p => isReady(p) && p !== exclude).slice(0,3);
+}
+
+/* ---------- generator draft (template + data toko) ---------- */
+function generate(){
+  const qRaw = $("question").value.trim();
+  if (!qRaw){ setStatus("Isi atau klik contoh pertanyaan dulu ya.", true); $("question").focus(); return; }
+  const store = getStore();
+  if (!store.products.length){ setStatus("Katalog masih kosong — klik contoh toko atau tambah produk dulu.", true); return; }
+  const q = " " + qRaw.toLowerCase() + " ";
+  const product = matchProduct(qRaw, store.products);
+  const wantShipping = /(ongkir|dikirim|pengiriman|ekspedisi|same ?day|antar ke|kirim ke)/.test(q);
+  const wantHours = /(jam|buka|tutup|operasional)/.test(q);
+  const wantOrder = /(cara order|cara pesan|gimana.*(order|pesan)|bagaimana.*(order|pesan)|ordernya|pesannya|checkout)/.test(q);
+  const wantPay = /(bayar|pembayaran|transfer|qris|cod)/.test(q);
+  const wantStock = /(stok|ready|masih ada|tersedia|habis)/.test(q);
+  const wantPrice = /(harga|berapa|price)/.test(q) && !wantShipping;
+
+  const greet = {
+    ramah: "Halo Kak, terima kasih sudah chat " + store.name + " 🙏",
+    singkat: "Halo Kak,",
+    formal: "Selamat datang di " + store.name + ". Terima kasih atas pesan Anda."
+  }[tone];
+  const close = {
+    ramah: "Kalau mau, saya bantu siapkan pesanannya ya Kak 😊",
+    singkat: "Mau dibantu order, Kak?",
+    formal: "Silakan beri tahu kami apabila Anda ingin melanjutkan pemesanan."
+  }[tone];
+
+  const parts = [greet], sources = [];
+  const addSrc = (t,warn) => sources.push({t,warn:!!warn});
+
+  if (product && (wantPrice || wantStock || (!wantShipping && !wantHours && !wantOrder && !wantPay))){
+    addSrc("Katalog: " + product.name);
+    if (isReady(product) || product.status === "Preorder"){
+      parts.push(product.name + " harganya " + rp(product.price) + " dan " + stockLine(product) + ".");
+    } else {
+      parts.push("Mohon maaf Kak, " + product.name + " (" + rp(product.price) + ") " + stockLine(product) + " saat ini.");
+      const alt = alternatives(store, product);
+      if (alt.length){
+        parts.push("Yang sedang ready bisa jadi alternatif: " +
+          alt.map(p => p.name + " " + rp(p.price)).join(", ") + ".");
+        addSrc("Alternatif dari katalog");
+      }
+    }
+  } else if (!product && !wantShipping && !wantHours && !wantOrder && !wantPay){
+    addSrc("Produk tidak ditemukan di katalog", true);
+    const alt = alternatives(store, null);
+    parts.push("Mohon maaf Kak, produk yang Kakak tanyakan belum ada di katalog " + store.name + " saat ini, jadi saya belum bisa memastikan harga/stoknya.");
+    if (alt.length){
+      parts.push("Yang sedang ready di toko kami: " +
+        alt.map(p => p.name + " " + rp(p.price)).join(", ") + ". Barangkali ada yang cocok, Kak?");
+      addSrc("Alternatif dari katalog");
+    }
+  }
+  if (wantShipping){
+    addSrc("FAQ ongkir/pengiriman");
+    parts.push(store.shipping
+      ? "Untuk pengiriman: " + store.shipping
+      : "Untuk ongkir, admin perlu cek alamat tujuan dulu ya Kak — info ongkir toko belum diisi di data toko.");
+    if (product && !parts.some(s => s.includes(product.name))){
+      parts.push("Produk yang Kakak tanyakan, " + product.name + ", harganya " + rp(product.price) + " dan " + stockLine(product) + ".");
+      addSrc("Katalog: " + product.name);
+    }
+  }
+  if (wantHours){
+    addSrc("FAQ jam operasional");
+    parts.push(store.hours ? "Jam operasional kami: " + store.hours + "."
+      : "Jam operasional toko belum diisi di data toko, admin akan konfirmasi manual ya Kak.");
+  }
+  if (wantOrder){
+    addSrc("FAQ cara order");
+    parts.push("Cara ordernya gampang, Kak: sebutkan produk dan jumlahnya di chat ini, kirim nama + alamat lengkap, nanti admin hitungkan total termasuk ongkir untuk Kakak setujui dulu sebelum bayar.");
+  }
+  if (wantPay || wantOrder){
+    addSrc("FAQ pembayaran");
+    parts.push(store.payment ? "Pembayaran bisa via " + store.payment + "."
+      : "Info metode pembayaran belum diisi di data toko, admin akan sampaikan saat checkout ya Kak.");
+  }
+  parts.push(close);
+
+  $("draft").value = parts.join("\n\n");
+  $("draft").style.height = "auto"; $("draft").style.height = Math.max(190, $("draft").scrollHeight + 28) + "px";
+  $("sources").innerHTML = sources.map(s =>
+    '<span class="src' + (s.warn ? " warn" : "") + '">' + s.t + "</span>").join("");
+  draftMade = true;
+  $("changedNote").classList.remove("show");
+  updateCount();
+  setStatus("Draft dibuat dari data toko di atas — edit dulu sebelum kirim.");
+  resetCopyBtn();
+}
+
+/* ---------- copy dengan fallback ---------- */
+function resetCopyBtn(){ const b=$("btnCopy"); b.textContent="📋 Copy draft"; b.classList.remove("done"); }
+async function copyDraft(){
+  const text = $("draft").value.trim();
+  if (!text){ setStatus("Belum ada draft untuk dicopy.", true); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){
+    $("draft").focus(); $("draft").select();
+    try { ok = document.execCommand("copy"); } catch(e2){ ok = false; }
+  }
+  const b = $("btnCopy");
+  if (ok){ b.textContent = "✓ Tersalin!"; b.classList.add("done");
+    setStatus("Draft tersalin. Tempel di aplikasi chat, cek sekali lagi, lalu kirim manual.");
+    setTimeout(resetCopyBtn, 2600);
+  } else {
+    setStatus("Copy otomatis gagal di browser ini — teks sudah dipilih, tekan Ctrl/Cmd+C.", true);
+  }
+}
+
+/* ---------- UI wiring ---------- */
+function setStatus(msg, err){ const s=$("status"); s.textContent=msg; s.className = err ? "err" : ""; }
+function updateCount(){ $("charCount").textContent = $("draft").value.length + " karakter"; }
+function markChanged(){ if (draftMade) $("changedNote").classList.add("show"); }
+
+EXAMPLE_QUESTIONS.forEach(ex => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "ex" + (ex.wide ? " wide" : "");
+  b.innerHTML = "<b>" + ex.tag + "</b>“" + ex.q + "”";
+  b.addEventListener("click", () => { $("question").value = ex.q; generate(); });
+  $("examples").appendChild(b);
+});
+document.querySelectorAll(".tone").forEach(b => b.addEventListener("click", () => {
+  tone = b.dataset.tone;
+  document.querySelectorAll(".tone").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  if ($("question").value.trim()) generate();
+}));
+$("btnExampleStore").addEventListener("click", fillExampleStore);
+$("btnAdd").addEventListener("click", () => { addRow(); markChanged(); });
+$("btnGenerate").addEventListener("click", generate);
+$("btnRegen").addEventListener("click", generate);
+$("btnCopy").addEventListener("click", copyDraft);
+$("draft").addEventListener("input", updateCount);
+document.addEventListener("input", e => {
+  if (e.target.closest(".card") && e.target.id !== "question" && e.target.id !== "draft") markChanged();
+});
+
+/* mulai dengan contoh toko terisi supaya langsung bisa dicoba */
+fillExampleStore(); draftMade = false; $("changedNote").classList.remove("show");
+setStatus("Contoh toko fiktif sudah terisi — klik salah satu contoh pertanyaan.");
+</script>
+</body>
+</html>
