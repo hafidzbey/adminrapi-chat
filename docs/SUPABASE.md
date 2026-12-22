@@ -1,6 +1,6 @@
 # Menghubungkan Supabase + Better Auth (nanti, saat mau live)
 
-Kode integrasi di repo AdminRapi Chat ini (`src/lib/supabase/`, `src/lib/env.ts`,
+Kode integrasi di repo ChatTertata ini (`src/lib/supabase/`, `src/lib/env.ts`,
 `supabase/migrations/`) siap dipakai **tanpa project Supabase live**. Aplikasi jalan dalam mode demo selama env
 kosong (`isSupabaseConfigured = false`). Dokumen ini langkah menghubungkannya
 nanti, satu produk dulu, bukan semua sekaligus.
